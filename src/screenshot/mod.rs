@@ -6,7 +6,6 @@ pub mod x11;
 #[cfg(feature = "wayland")]
 pub mod wayland;
 
-/// Raw image data from screen capture
 #[derive(Debug, Clone)]
 pub struct CaptureImage {
     pub width: u32,
@@ -59,7 +58,6 @@ impl CaptureImage {
     }
 }
 
-/// Trait for screen capture backends
 pub trait ScreenCapture {
     /// Capture the current screen
     fn capture(&mut self) -> Result<CaptureImage>;
@@ -69,18 +67,12 @@ pub trait ScreenCapture {
     fn refresh(&mut self) -> Result<CaptureImage>;
 }
 
-/// Detect the current display server and create appropriate capture backend
 pub fn create_capture() -> Result<Box<dyn ScreenCapture>> {
-    // Check for Wayland first
     if std::env::var("WAYLAND_DISPLAY").is_ok() {
         #[cfg(feature = "wayland")]
         {
             log::info!("Detected Wayland display, using portal capture");
             return Ok(Box::new(wayland::WaylandCapture::new()?));
-        }
-        #[cfg(not(feature = "wayland"))]
-        {
-            anyhow::bail!("Wayland detected but wayland feature is not enabled");
         }
     }
 
@@ -89,10 +81,5 @@ pub fn create_capture() -> Result<Box<dyn ScreenCapture>> {
     {
         log::info!("Using X11 capture");
         Ok(Box::new(x11::X11Capture::new()?))
-    }
-
-    #[cfg(not(feature = "x11"))]
-    {
-        anyhow::bail!("No display server detected or no capture backend available")
     }
 }

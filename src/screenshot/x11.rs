@@ -55,7 +55,6 @@ impl X11Capture {
     }
 
     fn setup_shm(conn: &RustConnection, width: u16, height: u16) -> Result<ShmSegment> {
-        // Check if SHM extension is available
         conn.shm_query_version()?.reply()
             .context("SHM extension not available")?;
 
@@ -154,7 +153,6 @@ impl ScreenCapture for X11Capture {
     }
 
     fn refresh(&mut self) -> Result<CaptureImage> {
-        // Update screen dimensions in case of resize
         let screen = &self.conn.setup().roots[self.screen_num];
         self.width = screen.width_in_pixels;
         self.height = screen.height_in_pixels;

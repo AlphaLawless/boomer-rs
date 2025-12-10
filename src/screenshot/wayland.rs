@@ -30,16 +30,13 @@ impl WaylandCapture {
                 .response()
                 .context("Screenshot request failed")?;
 
-            // The URI is a file:// path to the screenshot
             let path = response.uri().path();
             let path = PathBuf::from(path);
 
-            // Load the image
             let img = image::open(&path)
                 .with_context(|| format!("Failed to load screenshot from {:?}", path))?
                 .to_rgba8();
 
-            // Clean up temporary file
             let _ = std::fs::remove_file(&path);
 
             let (width, height) = img.dimensions();
