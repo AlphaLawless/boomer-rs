@@ -1,0 +1,72 @@
+[package]
+name = "boomer"
+version = "0.1.0"
+edition = "2021"
+authors = ["Alpha"]
+description = "Zoomer application for boomers - Screen magnification tool"
+license = "MIT"
+repository = "https://github.com/AlphaLawless/boomer-rs"
+keywords = ["screen", "zoom", "magnifier", "x11", "wayland"]
+categories = ["multimedia::images", "graphics"]
+
+[dependencies]
+# Windowing cross-platform (X11 + Wayland)
+winit = { version = "0.30", features = ["x11", "wayland"] }
+
+# OpenGL context creation (EGL/GLX)
+glutin = "0.32"
+glutin-winit = "0.5"
+raw-window-handle = "0.6"
+
+# OpenGL bindings
+glow = "0.16"
+
+# Linear algebra
+glam = "0.29"
+
+# Image handling
+image = { version = "0.25", default-features = false, features = ["png"] }
+
+# Configuration
+directories = "6"
+dirs = "6"
+
+# Byte casting
+bytemuck = { version = "1", features = ["derive"] }
+
+# System calls for SHM
+libc = "0.2"
+
+# CLI parsing
+clap = { version = "4", features = ["derive"] }
+
+# Error handling
+thiserror = "2"
+anyhow = "1"
+
+# Logging
+log = "0.4"
+env_logger = "0.11"
+
+# Async runtime (for portal)
+tokio = { version = "1", features = ["rt", "macros"], optional = true }
+
+# X11 capture
+x11rb = { version = "0.13", features = ["shm", "randr"], optional = true }
+
+# Wayland capture via XDG Portal
+ashpd = { version = "0.10", optional = true }
+
+[features]
+default = ["x11", "wayland"]
+x11 = ["dep:x11rb"]
+wayland = ["dep:ashpd", "dep:tokio"]
+
+[profile.release]
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
+
+[profile.dev]
+opt-level = 1
