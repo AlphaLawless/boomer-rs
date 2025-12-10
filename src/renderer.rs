@@ -112,8 +112,6 @@ impl Renderer {
                 glow::PixelUnpackData::Slice(Some(&image.data)),
             );
 
-            gl.generate_mipmap(glow::TEXTURE_2D);
-
             gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MIN_FILTER, glow::NEAREST as i32);
             gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_MAG_FILTER, glow::NEAREST as i32);
             gl.tex_parameter_i32(glow::TEXTURE_2D, glow::TEXTURE_WRAP_S, glow::CLAMP_TO_BORDER as i32);
