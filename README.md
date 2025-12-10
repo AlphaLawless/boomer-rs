@@ -12,20 +12,51 @@ A screen magnification tool for Linux. Rust implementation inspired by [boomer](
 
 ## Installation
 
+### Dependencies
+
+#### Arch Linux
 ```bash
+sudo pacman -S mesa libxkbcommon libxkbcommon-x11 wayland
+```
+
+#### Ubuntu / Debian
+```bash
+sudo apt install libgl1-mesa-dev libwayland-dev libxkbcommon-dev libxkbcommon-x11-dev
+```
+
+#### Fedora
+```bash
+sudo dnf install mesa-libGL-devel wayland-devel libxkbcommon-devel libxkbcommon-x11-devel
+```
+
+### Build from source
+
+Requires [Rust](https://rustup.rs/) 1.70+
+
+```bash
+git clone https://github.com/AlphaLawless/boomer-rs.git
+cd boomer-rs
+cargo build --release
+```
+
+### Install
+
+```bash
+# Option 1: User install (recommended)
+sudo install -Dm755 target/release/boomer /usr/local/bin/boomer
+
+# Option 2: Via cargo
 cargo install --path .
 ```
 
-### Dependencies
+### Uninstall
 
-**Arch Linux:**
 ```bash
-sudo pacman -S libx11 libxrandr
-```
+# If installed with Option 1
+sudo rm /usr/local/bin/boomer
 
-**Ubuntu/Debian:**
-```bash
-sudo apt install libx11-dev libxrandr-dev
+# If installed with cargo
+cargo uninstall boomer
 ```
 
 ## Usage
@@ -51,7 +82,13 @@ boomer --new-config # Generate default config file
 
 ## Configuration
 
-Config file location: `~/.config/boomer/config`
+Config file is automatically created on first run.
+
+| Location | Path |
+|----------|------|
+| Config file | `~/.config/boomer/config` |
+
+### Options
 
 ```ini
 # Boomer configuration
@@ -65,8 +102,10 @@ scale_friction = 4.0
 |--------|-------------|---------|
 | `min_scale` | Minimum zoom level | `0.01` |
 | `scroll_speed` | Zoom speed multiplier | `1.5` |
-| `drag_friction` | Pan inertia friction | `6.0` |
-| `scale_friction` | Zoom animation friction | `4.0` |
+| `drag_friction` | Pan inertia friction (higher = stops faster) | `6.0` |
+| `scale_friction` | Zoom animation friction (higher = stops faster) | `4.0` |
+
+Press `R` to reload config without restarting.
 
 ## License
 
