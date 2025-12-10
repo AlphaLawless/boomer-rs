@@ -239,7 +239,6 @@ dependencies = [
  "ashpd",
  "bytemuck",
  "clap",
- "directories",
  "dirs",
  "env_logger",
  "glam",
@@ -250,7 +249,6 @@ dependencies = [
  "libc",
  "log",
  "raw-window-handle",
- "thiserror 2.0.17",
  "tokio",
  "winit",
  "x11rb",
@@ -484,15 +482,6 @@ name = "cursor-icon"
 version = "1.2.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "f27ae1dd37df86211c42e150270f82743308803d90a6f6e6651cd730d5e1732f"
-
-[[package]]
-name = "directories"
-version = "6.0.0"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "16f5094c54661b38d03bd7e50df373292118db60b585c08a411c6d840017fe7d"
-dependencies = [
- "dirs-sys",
-]
 
 [[package]]
 name = "dirs"

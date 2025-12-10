@@ -3,7 +3,6 @@ use std::io::{BufRead, BufReader, Write};
 use std::path::{Path, PathBuf};
 
 use anyhow::{Context, Result};
-use directories::ProjectDirs;
 
 #[derive(Debug, Clone)]
 pub struct Config {
@@ -97,15 +96,13 @@ impl Config {
     }
 
     pub fn default_path() -> PathBuf {
-        ProjectDirs::from("", "", "boomer").map_or_else(
-            || {
+        dirs::config_dir()
+            .unwrap_or_else(|| {
                 dirs::home_dir()
                     .unwrap_or_else(|| PathBuf::from("."))
                     .join(".config")
-                    .join("boomer")
-                    .join("config")
-            },
-            |dirs| dirs.config_dir().join("config"),
-        )
+            })
+            .join("boomer")
+            .join("config")
     }
 }

@@ -28,7 +28,6 @@ glam = "0.29"
 image = { version = "0.25", default-features = false, features = ["png"] }
 
 # Configuration
-directories = "6"
 dirs = "6"
 
 # Byte casting
@@ -41,7 +40,6 @@ libc = "0.2"
 clap = { version = "4", features = ["derive"] }
 
 # Error handling
-thiserror = "2"
 anyhow = "1"
 
 # Logging
